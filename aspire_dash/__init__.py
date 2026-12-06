@@ -147,6 +147,24 @@ EXTERNAL_SCRIPTS = [
 # Path to this package's assets directory
 _ASSETS_DIR = os.path.join(os.path.dirname(__file__), "assets")
 
+from .theme import BRAND_ASSETS_DIR, CSS_REPLACE  # noqa: E402  (Ruwwad fork)
+
+
+def _write_rebranded_css(src, dst):
+    """Copy a stylesheet with the active brand's css_replace map applied
+    (case-insensitive). Writes only when the result differs from dst."""
+    import re
+    with open(src, encoding="utf-8") as fh:
+        css = fh.read()
+    for old, new in CSS_REPLACE.items():
+        css = re.sub(re.escape(old), new, css, flags=re.IGNORECASE)
+    if os.path.exists(dst):
+        with open(dst, encoding="utf-8") as fh:
+            if fh.read() == css:
+                return
+    with open(dst, "w", encoding="utf-8") as fh:
+        fh.write(css)
+
 
 def _quality_index_string(index_string: str, loading_label: str | None = None) -> str:
     """Mark the page as opted in to the app-quality kit: ``<html lang="en"
@@ -232,8 +250,15 @@ def setup_app(app, page_title=False, quality=False, loading_label=None):
         for f in files:
             src = os.path.join(root, f)
             dst = os.path.join(dst_dir, f)
-            if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
+            if CSS_REPLACE and f.endswith(".css"):
+                _write_rebranded_css(src, dst)
+            elif not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
                 shutil.copy2(src, dst)
+
+    # Ruwwad fork: a non-default brand's own assets (logo) go in last.
+    if BRAND_ASSETS_DIR:
+        for f in os.listdir(BRAND_ASSETS_DIR):
+            shutil.copy2(os.path.join(BRAND_ASSETS_DIR, f), os.path.join(app_assets, f))
 
     # Dash 4.x raises ImportedInsideCallbackError if a component library is
     # FIRST imported during a callback. aspire_dash lazy-imports optional

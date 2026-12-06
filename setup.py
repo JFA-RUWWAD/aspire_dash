@@ -7,7 +7,7 @@ setup(
     description="Aspire Academy shared Dash branding, components, layouts, observability, timeseries, athlete + budget + time + export + tables + forms modules",
     author="Kenny McMillan",
     packages=find_packages(),
-    package_data={"aspire_dash": ["assets/*", "assets/**/*", "templates/*", "media/*", "brand.yml"]},
+    package_data={"aspire_dash": ["assets/*", "assets/**/*", "templates/*", "media/*", "brand.yml", "brands/*/*", "brands/*/assets/*"]},
     include_package_data=True,
     python_requires=">=3.10",
     # Lower bounds set what we tested against; upper bounds prevent a

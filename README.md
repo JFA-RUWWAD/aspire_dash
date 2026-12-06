@@ -1,3 +1,10 @@
+> **Ruwwad fork** (`JFA-RUWWAD/aspire_dash`). Set `ASPIRE_BRAND=ruwwad` before the
+> first `import aspire_dash` to get the Ruwwad palette (maroon `#8A1739`, gold `#AE9665`),
+> Sora headings and the Ruwwad logo. `setup_app()` rewrites the shared CSS using
+> `aspire_dash/brands/ruwwad/brand.yml` → `css_replace`. Unset, it behaves exactly like
+> upstream. Sync with `git fetch upstream && git merge upstream/main`.
+> Known gap: some Python components still inline Aspire hex colours.
+
 # aspire_dash
 
 [![tests](https://github.com/kennymcmillan/aspire_dash/actions/workflows/test.yml/badge.svg)](https://github.com/kennymcmillan/aspire_dash/actions/workflows/test.yml)

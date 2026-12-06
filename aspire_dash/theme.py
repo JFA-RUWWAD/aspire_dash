@@ -7,11 +7,24 @@ import yaml
 # different values — e.g. a Ruwwad rebrand) via the ASPIRE_BRAND_PATH env var.
 # Read at import time, so it MUST be set before the first `import aspire_dash`.
 # Unset → byte-identical to the historical behaviour (bundled brand.yml).
-_BRAND_PATH = os.environ.get("ASPIRE_BRAND_PATH") or os.path.join(
-    os.path.dirname(__file__), "brand.yml"
+#
+# Ruwwad fork: ASPIRE_BRAND=<name> selects a bundled brand under
+# brands/<name>/ (brand.yml + assets/). ASPIRE_BRAND_PATH still wins if set.
+_PKG_DIR = os.path.dirname(__file__)
+_BRAND_NAME = os.environ.get("ASPIRE_BRAND")
+_BRAND_PATH = os.environ.get("ASPIRE_BRAND_PATH") or (
+    os.path.join(_PKG_DIR, "brands", _BRAND_NAME, "brand.yml") if _BRAND_NAME
+    else os.path.join(_PKG_DIR, "brand.yml")
 )
 with open(_BRAND_PATH, "r", encoding="utf-8") as f:
     BRAND = yaml.safe_load(f)
+
+# Extra assets a non-default brand ships (logo), and literal CSS rewrites
+# setup_app() applies to the shared stylesheets. Both empty for the default.
+_brand_assets = os.path.join(os.path.dirname(_BRAND_PATH), "assets")
+BRAND_ASSETS_DIR = (_brand_assets if os.path.dirname(os.path.abspath(_BRAND_PATH)) != os.path.abspath(_PKG_DIR)
+                    and os.path.isdir(_brand_assets) else None)
+CSS_REPLACE = BRAND.get("css_replace") or {}
 
 # ── Colours ──────────────────────────────────────────────────────────────────
 COLORS = BRAND["colors"]

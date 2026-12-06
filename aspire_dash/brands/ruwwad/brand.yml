@@ -1,0 +1,280 @@
+# Ruwwad — brand configuration (fork of the Aspire brand.yml, same schema).
+# Selected with ASPIRE_BRAND=ruwwad, set before the first `import aspire_dash`.
+# Palette from the Ruwwad brand guidelines: maroon #8A1739, gold #AE9665; Sora headings.
+
+name: Ruwwad — Aspire Academy
+tagline: Sports Analytics
+
+# Primary colour palette
+colors:
+  # Aspire blue scale (derived from brand blue #8A1739)
+  aspire-900: "#3D0A1A"    # Sidebar background (deep navy)
+  aspire-800: "#4E0D22"    # Sidebar hover
+  aspire-700: "#5E0F27"    # Sidebar active / borders
+  aspire-600: "#8A1739"    # PRIMARY — brand blue (buttons, accents)
+  aspire-500: "#A3204A"    # Lighter blue (links, highlights)
+  aspire-400: "#C0476B"    # Info / interactive
+  aspire-300: "#D27F99"    # Light blue accents
+  aspire-200: "#E2BFCB"    # Subtle blue tints
+  aspire-100: "#F6E4EA"    # Very light blue background
+  aspire-50:  "#FBF1F4"    # Near-white blue wash
+
+  # Neutral scale (for text, backgrounds, borders)
+  slate-50: "#f8fafc"
+  slate-100: "#f1f5f9"
+  slate-200: "#e2e8f0"
+  slate-300: "#cbd5e1"
+  slate-400: "#94a3b8"
+  slate-500: "#64748b"
+  slate-600: "#475569"
+  slate-700: "#334155"
+  slate-800: "#1e293b"
+  slate-900: "#0f172a"
+
+  # Secondary blue (links, hover states — from aspire.qa --bg-secondary)
+  secondary: "#A3204A"
+
+  # Accent (Aspire blue — primary buttons, CTA)
+  accent: "#8A1739"
+  accent-hover: "#5E0F27"
+
+  # Semantic
+  success: "#16a34a"
+  warning: "#d97706"
+  danger: "#dc2626"
+  info: "#3b82f6"
+
+  # Gold (from aspire.qa --yellow: #AE9665 — active states, highlights, emphasis)
+  gold: "#AE9665"
+  gold-light: "#F3ECDF"
+
+  # ── Categorical chart palette ────────────────────────────────────────
+  # v0.25 — tonally harmonic (was 4 blues / 3 greens / 4 warm clashes).
+  # Each colour is at roughly the same lightness + saturation so no
+  # single category visually dominates. Aspire blue stays the anchor.
+  # Hue spacing ~36° apart on the colour wheel; warms + cools balanced.
+  chart:
+    - "#8A1739"  # 1.  Aspire blue        (213° — brand anchor)
+    - "#AE9665"  # 2.  Magenta rose       (332°)
+    - "#c2410c"  # 3.  Burnt orange       ( 20°)
+    - "#a16207"  # 4.  Mustard            ( 37°)
+    - "#65a30d"  # 5.  Lime green         ( 78°)
+    - "#047857"  # 6.  Emerald            (160°)
+    - "#0e7490"  # 7.  Teal               (190°)
+    - "#0369a1"  # 8.  Sky blue           (203°)
+    - "#6d28d9"  # 9.  Royal purple       (260°)
+    - "#b91c1c"  # 10. Crimson red        (  0°)
+
+  # ── Sequential scales (ordered data — light → dark single hue) ──────
+  # Use these for choropleths, treemaps, heatmaps where the metric has
+  # a natural order. Aspire-anchored, no off-brand Plotly defaults.
+  sequential_blue:
+    - "#F6E4EA"
+    - "#E2BFCB"
+    - "#D27F99"
+    - "#C0476B"
+    - "#A3204A"
+    - "#8A1739"
+    - "#5E0F27"
+    - "#4E0D22"
+    - "#3D0A1A"
+
+  sequential_gold:
+    - "#fffbeb"
+    - "#F3ECDF"
+    - "#fde68a"
+    - "#fcd34d"
+    - "#AE9665"
+    - "#eab308"
+    - "#ca8a04"
+    - "#a16207"
+    - "#92400e"
+
+  sequential_red:
+    - "#fee2e2"
+    - "#fecaca"
+    - "#fca5a5"
+    - "#f87171"
+    - "#ef4444"
+    - "#dc2626"
+    - "#b91c1c"
+    - "#991b1b"
+    - "#7f1d1d"
+
+  sequential_green:
+    - "#dcfce7"
+    - "#bbf7d0"
+    - "#86efac"
+    - "#4ade80"
+    - "#22c55e"
+    - "#16a34a"
+    - "#15803d"
+    - "#166534"
+    - "#14532d"
+
+  # ── Diverging scale (variance: bad ← neutral → good) ────────────────
+  # Use for variance reports, % change, deviation-from-target. The
+  # midpoint is intentionally near-white so "zero variance" reads as
+  # neutral.
+  diverging_red_green:
+    - "#7f1d1d"
+    - "#dc2626"
+    - "#fca5a5"
+    - "#f8fafc"
+    - "#86efac"
+    - "#16a34a"
+    - "#14532d"
+
+  # Reversed pair when "high = bad" (e.g. load spike, days-since-test)
+  diverging_green_red:
+    - "#14532d"
+    - "#16a34a"
+    - "#86efac"
+    - "#f8fafc"
+    - "#fca5a5"
+    - "#dc2626"
+    - "#7f1d1d"
+
+# Typography
+# Per https://www.aspire.qa sniff (2026-05-22): the official Aspire marketing
+# site loads Sora (weights 100-900 via Google Fonts) — we now match it so
+# every aspire_dash app feels visually continuous with the public brand.
+# Inter is kept as 'data' for tabular-heavy contexts (better tabular-nums).
+fonts:
+  heading: "'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
+  body: "'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
+  data: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
+  brand: "'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
+  mono: "'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace"
+
+# Sidebar (deep navy blue — not grey slate)
+sidebar:
+  width: 220
+  bg: "#3D0A1A"
+  border: "#5E0F27"
+  link-color: "#E2BFCB"
+  link-hover-bg: "#4E0D22"
+  link-active-bg: "#8A1739"
+
+# Radius scale (px) — cards are 12 px (Kenny, 2026-06-10 design review)
+# Mirrors the CSS layer exactly: --radius-sm/md = 8, --radius-lg = 12.
+# The v0.23 collapse-to-8 here was never matched by the CSS and the 12 px
+# card look won the review. Use radius.full for pills/avatars only.
+radius:
+  sm: 8
+  md: 8
+  lg: 12
+  full: 9999
+
+# Shadow scale (slate-tinted for premium feel — v0.23 polish pass)
+# Was rgba(0,0,0,...) pure-black. Slate tint (#0f172a-equiv) reads as
+# considered, brand-aware depth — matches Linear/Stripe/Whoop. The CSS
+# layer's --elev-1/2/3 tokens already use these values; Python now agrees.
+shadows:
+  sm: "0 1px 2px 0 rgba(15,23,42,0.04), 0 1px 3px 0 rgba(15,23,42,0.03)"
+  md: "0 4px 12px -2px rgba(15,23,42,0.08), 0 2px 4px -2px rgba(15,23,42,0.04)"
+  lg: "0 12px 32px -8px rgba(15,23,42,0.12), 0 8px 16px -6px rgba(15,23,42,0.06)"
+
+# Page background — warmer than slate-100, lighter than white
+# Use via theme.BG_PAGE in Python; --aspire-bg-page in CSS
+bg_page: "#F7F5F2"
+
+# ── v0.24 — design-system rhythm tokens ────────────────────────────────────
+# What separates a polished system from "off-the-shelf Dash": every visual
+# rhythm (spacing, motion, depth, type) lives in tokens so every component
+# inherits the same beat. Without these, every component re-invents 8/12/16
+# and the system drifts.
+
+# Spacing scale (px) — the 4/8 grid. No 5/7/9/10/14 randoms.
+spacing:
+  xs:  4    # gap between icon + label, tiny insets
+  sm:  8    # row-gap inside compact components
+  md:  12   # default card-inner gap
+  lg:  16   # default card padding, section gap
+  xl:  20   # large card padding, page padding mobile
+  xxl: 24   # page padding desktop, section-to-section
+  xxxl: 32  # hero margin, ultrawide page padding
+
+# Motion — every transition uses these eases. Match Linear/Stripe feel.
+motion:
+  ease_out:     "cubic-bezier(0.16, 1, 0.3, 1)"     # snappy entry (Stripe pattern)
+  ease_in_out:  "cubic-bezier(0.4, 0, 0.2, 1)"      # default material-ish
+  ease_spring:  "cubic-bezier(0.34, 1.56, 0.64, 1)" # subtle overshoot for buttons
+  duration_fast:   "150ms"   # hover state changes
+  duration_normal: "200ms"   # default
+  duration_slow:   "400ms"   # collapse/expand panels
+
+# Z-index scale — explicit layers, no magic numbers
+z_index:
+  dropdown:    1000
+  sticky:      1020
+  fixed:       1030
+  modal_bg:    1040
+  modal:       1050
+  popover:     1060
+  tooltip:     1070
+  toast:       1080
+
+# Border widths — opinionated 1/2/4 only (skip 3, ambiguous at small sizes)
+borders:
+  thin:   "1px"   # default hairlines (slate-100/200)
+  medium: "2px"   # active tab underline, focus ring outer
+  thick:  "4px"   # left-accent bars on KPI tiles, financial scope
+
+# Letter-spacing scale — uppercase eyebrow labels need 0.4-0.5 px
+tracking:
+  tight:   "-0.02em"   # large display headings
+  normal:  "0"
+  wide:    "0.04em"    # subhead emphasis
+  wider:   "0.5px"     # uppercase eyebrows, status pills
+  widest:  "1.4px"     # section titles (CSS .section-title-v2)
+
+# Density tiers (multiplies spacing — apps can opt in to compact)
+density:
+  compact:     0.75    # data tables, dense list views
+  comfortable: 1.0     # default
+  spacious:   1.25     # marketing/landing pages, financial reports
+
+# Gold accent — full scale so "achievement / target met" gets variants
+# beyond the original 2 shades
+gold-scale:
+  900: "#92400e"   # text on gold bg
+  700: "#a16207"
+  600: "#ca8a04"
+  500: "#eab308"
+  400: "#AE9665"   # PRIMARY gold (from aspire.qa --yellow)
+  300: "#fcd34d"
+  200: "#fde68a"
+  100: "#F3ECDF"   # gold-light surface
+  50:  "#fffbeb"   # gold-wash bg
+
+# Logo
+logo:
+  filename: "ruwwad-logo.png"
+  alt: "Ruwwad"
+
+# ── Ruwwad fork: literal replacements applied to the shared CSS ──────────
+# The base stylesheets hard-code the Aspire blues and Poppins in ~60 places,
+# not only through --aspire-* variables. setup_app() rewrites each copied
+# .css file with this map (case-insensitive) when this brand is active.
+# The light blues (#3b82f6 … #eff6ff) double as the generic info/blue scale,
+# so they are swapped only where they define the --aspire-* variables.
+css_replace:
+  "#001d3d": "#3D0A1A"
+  "#002855": "#4E0D22"
+  "#003566": "#5E0F27"
+  "#004185": "#8A1739"
+  "#0059b3": "#A3204A"
+  "#1876ab": "#A3204A"
+  "#fbb800": "#AE9665"
+  "#93c5fd": "#E2BFCB"
+  "#f7f9fc": "#F7F5F2"
+  "rgba(0,65,133": "rgba(138,23,57"
+  "rgba(0, 65, 133": "rgba(138, 23, 57"
+  "rgba(0,29,61": "rgba(61,10,26"
+  "rgba(0, 29, 61": "rgba(61, 10, 26"
+  "--aspire-400: #3b82f6": "--aspire-400: #C0476B"
+  "--aspire-300: #60a5fa": "--aspire-300: #D27F99"
+  "--aspire-100: #dbeafe": "--aspire-100: #F6E4EA"
+  "--aspire-50:  #eff6ff": "--aspire-50:  #FBF1F4"
+  "Poppins": "Sora"
